@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPEEDY EDITS | Professional Video Editor</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* CSS VARIABLES & RESET */
+        :root {
+            --bg: #050505;
+            --accent: #00f2ff;
+            --text: #ffffff;
+            --card-bg: #111111;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; line-height: 1.6; overflow-x: hidden; }
+
+        /* NAVIGATION */
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 30px 6%; position: fixed; width: 100%; z-index: 1000;
+            background: rgba(5, 5, 5, 0.9); backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .logo { font-family: 'Syncopate', sans-serif; font-size: 1.2rem; letter-spacing: 4px; text-transform: uppercase; }
+        .logo span { color: var(--accent); }
+
+        .nav-links { display: flex; align-items: center; }
+        .nav-links a {
+            color: white; text-decoration: none; margin-left: 30px;
+            font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase; transition: 0.3s;
+        }
+
+        /* Language Toggle Button */
+        #lang-switch {
+            background: transparent; border: 1px solid var(--accent);
+            color: var(--accent); padding: 5px 10px; cursor: pointer;
+            margin-left: 30px; font-family: 'Syncopate'; font-size: 0.7rem;
+        }
+        #lang-switch:hover { background: var(--accent); color: #000; }
+
+        /* HERO SECTION */
+        .hero { height: 100vh; display: flex; align-items: center; padding: 0 6%; padding-top: 100px; }
+        .hero-container { display: grid; grid-template-columns: 1fr 1.2fr; gap: 50px; width: 100%; align-items: center; }
+        .hero-info h1 { font-family: 'Syncopate', sans-serif; font-size: clamp(2.5rem, 5vw, 4.5rem); line-height: 1.1; margin-bottom: 25px; }
+        .blue { color: var(--accent); }
+        .hero-info p { font-size: 1.2rem; color: #888; margin-bottom: 40px; max-width: 500px; }
+        
+        .btn-main {
+            display: inline-block; text-decoration: none; background: var(--accent);
+            color: #000; padding: 18px 45px; font-weight: 800; letter-spacing: 2px;
+            text-transform: uppercase; transition: 0.3s;
+        }
+
+        .hero-video-box { aspect-ratio: 16/9; background: #000; border: 1px solid #222; overflow: hidden; }
+
+        /* ABOUT & WORK SECTION */
+        .main-content { padding: 120px 6%; }
+        .about-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 80px; margin-bottom: 100px; }
+        .about-text h2 { font-family: 'Syncopate', sans-serif; font-size: 1rem; color: var(--accent); margin-bottom: 20px; letter-spacing: 3px; }
+        .about-text p { font-size: 1.6rem; color: #eee; font-weight: 300; }
+        
+        .tag { border: 1px solid #333; padding: 10px 20px; font-weight: bold; color: var(--accent); margin: 5px; display: inline-block; }
+
+        .section-label { font-family: 'Syncopate', sans-serif; font-size: 1.2rem; margin-bottom: 40px; border-left: 4px solid var(--accent); padding-left: 20px; }
+        
+        .work-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; }
+        .project { background: var(--card-bg); transition: 0.4s; position: relative; }
+        .project.featured { grid-column: span 2; }
+        .vid-wrapper { aspect-ratio: 16/9; width: 100%; overflow: hidden; border: 1px solid #222; }
+        .project img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+
+        /* FOOTER */
+        footer { padding: 150px 6% 80px 6%; text-align: center; background: #080808; }
+        .email-link { font-size: clamp(1.5rem, 5vw, 4rem); color: white; text-decoration: none; font-family: 'Syncopate'; }
+
+        @media (max-width: 900px) {
+            .hero-container, .about-grid, .work-grid { grid-template-columns: 1fr; }
+            .project.featured { grid-column: span 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">SPEEDY<span>EDITS</span></div>
+        <div class="nav-links">
+            <a href="#about-work" class="lang" data-en="About" data-ro="Despre">About</a>
+            <a href="#about-work" class="lang" data-en="Portfolio" data-ro="Portofoliu">Portfolio</a>
+            <button id="lang-switch">RO</button>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-container">
+            <div class="hero-info">
+                <h1 class="lang" 
+                    data-en="FAST EDITS.<br><span class='blue'>ELITE GEAR.</span>" 
+                    data-ro="EDITARE RAPIDĂ.<br><span class='blue'>CALITATE ELITĂ.</span>">
+                    FAST EDITS.<br><span class="blue">ELITE GEAR.</span>
+                </h1>
+                <p class="lang" 
+                    data-en="Delivering high-retention, cinematic video content with industry-leading turnaround times." 
+                    data-ro="Livrăm conținut video cinematic, cu retenție ridicată și timpi de execuție record în industrie.">
+                    Delivering high-retention, cinematic video content with industry-leading turnaround times.
+                </p>
+                <a href="#about-work" class="btn-main lang" data-en="Watch Showreel" data-ro="Vezi Showreel">Watch Showreel</a>
+            </div>
+            <div class="hero-video-box">
+                <iframe src="https://drive.google.com/file/d/15R5h58FLPJJN_BaBv8J88oHPOQyyyTA4/preview" width="100%" height="100%" frameborder="0"></iframe>
+            </div>
+        </div>
+    </header>
+
+    <section id="about-work" class="main-content">
+        <div class="about-grid">
+            <div class="about-text">
+                <h2 class="lang" data-en="THE PROCESS" data-ro="PROCESUL">THE PROCESS</h2>
+                <p class="lang" 
+                   data-en="I specialize in high-energy storytelling. Whether it's One Piece analysis, gaming highlights, or brand commercials, I focus on the perfect cut. Speedy Edits means your project gets delivered fast." 
+                   data-ro="Sunt specializat în storytelling energic. Fie că este vorba de analize One Piece, momente din jocuri sau reclame, mă concentrez pe tăietura perfectă. Speedy Edits înseamnă că proiectul tău este livrat rapid.">
+                   I specialize in high-energy storytelling. Whether it's One Piece analysis, gaming highlights, or brand commercials, I focus on the perfect cut. Speedy Edits means your project gets delivered fast.
+                </p>
+            </div>
+            <div class="tech-tags">
+                <div class="tag">PREMIERE PRO</div>
+                <div class="tag">AFTER EFFECTS</div>
+                <div class="tag">DAVINCI RESOLVE</div>
+            </div>
+        </div>
+
+        <span class="section-label lang" data-en="LATEST PROJECTS" data-ro="ULTIMELE PROIECTE">LATEST PROJECTS</span>
+        
+        <div class="work-grid">
+            <div class="project featured">
+                <div class="vid-wrapper">
+                    <iframe src="https://drive.google.com/file/d/19yfgTRwjfFfddgQF-mZX7Csn7bOKm5Yb/preview" width="100%" height="100%" frameborder="0"></iframe>
+                </div>
+            </div>
+            <div class="project"><a href="https://youtu.be/5poc-TISHv0" target="_blank"><div class="vid-wrapper"><img src="https://img.youtube.com/vi/5poc-TISHv0/maxresdefault.jpg"></div></a></div>
+            <div class="project"><a href="https://youtu.be/GxnSNFeo6OQ" target="_blank"><div class="vid-wrapper"><img src="https://img.youtube.com/vi/GxnSNFeo6OQ/maxresdefault.jpg"></div></a></div>
+            <div class="project"><a href="https://youtu.be/jiXmLmLPJQw" target="_blank"><div class="vid-wrapper"><img src="https://img.youtube.com/vi/jiXmLmLPJQw/maxresdefault.jpg"></div></a></div>
+            <div class="project"><a href="https://youtu.be/WIiuvgIthmw" target="_blank"><div class="vid-wrapper"><img src="https://img.youtube.com/vi/WIiuvgIthmw/maxresdefault.jpg"></div></a></div>
+            <div class="project"><a href="https://youtu.be/VDvHV-F0UGc" target="_blank"><div class="vid-wrapper"><img src="https://img.youtube.com/vi/VDvHV-F0UGc/maxresdefault.jpg"></div></a></div>
+            <div class="project"><a href="https://youtu.be/ys1kHemj9RE" target="_blank"><div class="vid-wrapper"><img src="https://img.youtube.com/vi/ys1kHemj9RE/maxresdefault.jpg"></div></a></div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <h2 class="lang" data-en="READY TO WORK?" data-ro="EȘTI GATA SĂ ÎNCEPEM?">READY TO WORK?</h2>
+        <a href="mailto:hello@speedyedits.com" class="email-link">hello@speedyedits.com</a>
+    </footer>
+
+    <script>
+        const btn = document.getElementById('lang-switch');
+        const elements = document.querySelectorAll('.lang');
+        let currentLang = 'en';
+
+        btn.addEventListener('click', () => {
+            if (currentLang === 'en') {
+                elements.forEach(el => {
+                    el.innerHTML = el.getAttribute('data-ro');
+                });
+                btn.innerText = 'EN';
+                currentLang = 'ro';
+            } else {
+                elements.forEach(el => {
+                    el.innerHTML = el.getAttribute('data-en');
+                });
+                btn.innerText = 'RO';
+                currentLang = 'en';
+            }
+        });
+    </script>
+
+</body>
+</html>
